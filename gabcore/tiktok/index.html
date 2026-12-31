@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GabCore : connexion TikTok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobre, clair, honnête : les règles d'un petit bot privé, pas un contrat d'entreprise
+   IDEA: la fiche pliée qu'on glisse dans le règlement d'un club (sœur de la page de confidentialité)
+   PICTURE: l'encadré « En bref » en tête, il répond à l'essentiel
+   COLOUR and TYPE: blanc et encre, violet du serveur en seul accent ; Source Serif 4 + Inter
+   LAYOUT: une colonne de lecture */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#1b1820,#ece8f2);--mut:light-dark(#5d5866,#a49eae);--line:light-dark(#e6e2ec,#2c2834);--acc:light-dark(#7a2fd6,#c79bff);--soft:light-dark(#f6f1fd,#1c1724)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1{font:600 clamp(32px,5vw,44px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 12px;text-wrap:balance}
+h2{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:40px 0 10px}
+.lead{font-size:17px;color:var(--mut);margin:0 0 28px}
+.court{background:var(--soft);border-radius:10px;padding:16px 20px;margin:0 0 28px}
+.court b{color:var(--acc)}
+ul{padding-left:20px}li{margin:4px 0}
+.pied{margin-top:44px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td:last-child{font-weight:600}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-weight:400}}
+.nav{font-size:14px;margin:0 0 24px}
+.code{font:600 15px/1.4 ui-monospace,monospace;background:var(--soft);border-radius:10px;padding:14px 16px;overflow-wrap:anywhere;margin:12px 0}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.err{color:#c62828}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<main>
+<p class="nav"><a href="../">GabCore</a> · <a href="../conditions/">Conditions d'utilisation</a> · <a href="../confidentialite/">Confidentialité</a></p>
+<h1>Connexion TikTok</h1>
+<div id="zone"><p class="lead">Ouvre cette page depuis le lien « Se connecter avec TikTok » donné par le bot.</p></div>
+<p class="pied">Cette page ne garde rien et n'envoie rien : le code reste dans ton navigateur jusqu'à ce que tu le colles dans Discord. Il ne sert qu'une fois et expire au bout de quelques minutes.</p>
+</main>
+<script>
+{
+  const zone = document.getElementById("zone");
+  const p = new URLSearchParams(location.search);
+  const code = p.get("code"), erreur = p.get("error");
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = txt; return e; };
+  if (code) {
+    const etat = p.get("state") || "";
+    const texte = etat ? etat + " " + code : code;
+    zone.replaceChildren(
+      el("p", "lead", "✅ Autorisation reçue. Copie ce code et colle-le dans Discord, dans la fenêtre ouverte par le bot."),
+      el("div", "code", texte));
+    const b = el("button", "", "Copier le code");
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(texte); b.textContent = "✅ Copié"; }
+      catch { b.textContent = "Sélectionne le code et copie-le à la main"; }
+    });
+    zone.append(b);
+    history.replaceState(null, "", location.pathname);
+  } else if (erreur) {
+    zone.replaceChildren(el("p", "lead err", "❌ Autorisation refusée ou annulée (" + erreur + "). Recommence depuis le lien du bot si besoin."));
+  }
+}
+</script>
+</body></html>
