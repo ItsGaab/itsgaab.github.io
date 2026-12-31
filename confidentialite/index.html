@@ -60,6 +60,16 @@ a{color:var(--acc)}
 <h2>Connexion avec TikTok</h2>
 <p>Un créateur peut autoriser GabCore avec « Se connecter avec TikTok ». Le bot lit alors seulement son nom, son avatar et la liste de ses vidéos publiques, pour annoncer les nouvelles dans le serveur Discord choisi. Il ne publie rien, ne modifie rien sur le compte et ne lit ni les messages ni les données privées. Le créateur peut retirer l'accès quand il veut dans TikTok (Paramètres → Sécurité → Applications autorisées) ou en le demandant au propriétaire du bot : le jeton est alors effacé.</p>
 
+<h2>Dashboard en ligne (staff seulement)</h2>
+<p>Le staff d'un serveur peut consulter GabCore sur dashboard.gabcore.ca, si le propriétaire du bot l'a ouvert pour ce serveur.</p>
+<ul>
+<li><b>Connexion avec Discord</b> : GabCore reçoit ton profil Discord (identifiant, pseudo, image) et si ta double authentification est activée. Cette connexion ne lui donne ni ton mot de passe, ni ton adresse courriel, ni tes messages. L'accès donné par Discord sert une seule fois et n'est pas gardé.</li>
+<li><b>Cookies</b> : un pour la connexion (10 minutes) et un pour rester connecté (8 heures au plus, 1 heure sans activité). Aucun cookie publicitaire ni de suivi.</li>
+<li><b>Ce que le staff peut voir</b> : les mêmes informations de modération que sur Discord, pour ses serveurs seulement. L'anniversaire et l'âge n'y sont pas affichés.</li>
+<li><b>Consultations</b> : GabCore note quel membre du staff a ouvert la fiche de quel membre, et quand. C'est gardé 30 jours, pour repérer un abus.</li>
+<li><b>Journal du serveur web</b> : adresse IP et pages demandées, 14 jours, pour la sécurité.</li>
+</ul>
+
 <h2>Ce que le bot ne fait pas</h2>
 <ul>
 <li>Il ne lit pas tes messages privés avec d'autres personnes : il voit seulement les salons du serveur auxquels il a accès.</li>
@@ -71,8 +81,8 @@ a{color:var(--acc)}
 
 <h2>Où et qui y a accès</h2>
 <ul>
-<li><b>Le serveur du bot</b> est un serveur privé loué chez OVH, au Canada (Québec). Il fait tourner seulement ce bot, et l'accès se fait par clé, jamais par mot de passe.</li>
-<li><b>Le staff de ton serveur</b> voit ce qui concerne son serveur à travers les logs et les commandes du bot. Il ne voit rien des autres serveurs.</li>
+<li><b>Le serveur du bot</b> est un serveur privé loué chez OVH, au Canada (Québec). Il fait aussi tourner un autre site personnel du propriétaire du bot. L'accès se fait par clé, jamais par mot de passe.</li>
+<li><b>Le staff de ton serveur</b> voit ce qui concerne son serveur à travers les logs, les commandes du bot et, s'il est ouvert, le Dashboard en ligne. Il ne voit rien des autres serveurs.</li>
 <li><b>Le propriétaire du bot</b> (Gab) peut accéder aux fichiers pour réparer un problème. Une copie quotidienne des données lui est envoyée en message privé sur Discord, pour pouvoir tout remettre si le serveur du bot était perdu (sans les jetons TikTok et Twitch).</li>
 <li>Le propriétaire du bot peut aussi <b>comparer la liste des bannis</b> de deux serveurs où le bot est présent, pour repérer un compte banni d'un côté et pas de l'autre. Il ne peut recopier un ban que sur un serveur où il a lui-même le droit de bannir, toujours après une confirmation, et la raison notée dit que le ban a été recopié. Le staff des serveurs ne voit pas les bans des autres serveurs.</li>
 <li>Le propriétaire du bot peut <b>relier deux serveurs</b> du bot : un compte banni sur l'un est alors signalé au staff de l'autre s'il y arrive (l'alerte donne le nom du serveur, pas la raison du ban). Ce n'est qu'une alerte : personne n'est banni automatiquement.</li>
@@ -89,6 +99,6 @@ a{color:var(--acc)}
 <h2>Une question, ou effacer tes données</h2>
 <p>Écris au staff de ton serveur ou au propriétaire du bot sur Discord : Gab, pseudo <b>ItsGab</b>. On te répond et on efface ce qui peut l'être.</p>
 
-<p class="pied">Dernière mise à jour : 13 décembre 2026 (liste des comptes signalés limitée aux serveurs choisis ; le 12 : liste des comptes signalés ouverte au staff des serveurs, comptes Twitch et TikTok ajoutés ; le 11 : bannis comparés entre serveurs et serveurs reliés, comptes signalés pour harcèlement, empreinte de l'avatar).</p>
+<p class="pied">Dernière mise à jour : 31 décembre 2026 (Dashboard en ligne pour le staff ; le 13 décembre 2026 : liste des comptes signalés limitée aux serveurs choisis ; le 12 : liste des comptes signalés ouverte au staff des serveurs, comptes Twitch et TikTok ajoutés ; le 11 : bannis comparés entre serveurs et serveurs reliés, comptes signalés pour harcèlement, empreinte de l'avatar).</p>
 </main>
 </body></html>
