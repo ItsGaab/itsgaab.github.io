@@ -1,104 +1,69 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GabCore : bot Discord de modération</title>
-<meta name="description" content="GabCore, bot Discord de modération en français : logs complets, alertes de doubles comptes et de raids, tickets, rôles, notifications Twitch, YouTube et TikTok. Le bot montre, le staff décide.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: sobre, clair, honnête : un petit bot sérieux présenté par son auteur, pas une pub
-   IDEA: la fiche qu'on lit avant de dire oui à un nouveau bot sur son serveur
-   PICTURE: la phrase-principe « le bot montre, le staff décide » en tête
-   COLOUR and TYPE: blanc et encre, violet du serveur en seul accent ; Source Serif 4 + Inter (comme les pages légales)
-   LAYOUT: une colonne de lecture, une grille de trois paquets de modules */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#1b1820,#ece8f2);--mut:light-dark(#5d5866,#a49eae);--line:light-dark(#e6e2ec,#2c2834);--acc:light-dark(#7a2fd6,#c79bff);--soft:light-dark(#f6f1fd,#1c1724)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-main{max-width:760px;margin:auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
-h1{font:600 clamp(34px,6vw,52px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 14px;text-wrap:balance}
-h2{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:44px 0 12px}
-h3{font-size:16px;margin:0 0 6px}
-.lead{font-size:18px;color:var(--mut);margin:0 0 22px;text-wrap:pretty}
-.etat{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);background:var(--soft);border-radius:999px;padding:4px 12px;margin:0 0 18px}
-.court{background:var(--soft);border-radius:10px;padding:16px 20px;margin:0 0 28px}
-.court b{color:var(--acc)}
-ul{padding-left:20px}li{margin:4px 0}
-ol{padding-left:22px}ol li{margin:8px 0}
-.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.pack{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-.pack ul{margin:6px 0 0;padding-left:18px;font-size:15px}
-.pack p{margin:0;color:var(--mut);font-size:14px}
-.pied{margin-top:48px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
-a{color:var(--acc)}
-code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border-radius:4px;padding:1px 5px}
-.nav{font-size:14px;margin:0 0 28px}
-.ajout{display:inline-block;background:var(--acc);color:var(--bg);font-weight:600;text-decoration:none;border-radius:8px;padding:10px 18px}
-.ajout:hover{opacity:.9}
-</style></head><body>
+<meta name="description" content="GabCore, bot Discord de modération : logs complets, alertes de doubles comptes et de raids, tickets, rôles, annonces Twitch, YouTube et TikTok. Le bot montre, le staff décide.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GabCore"><meta property="og:url" content="https://gabcore.ca/">
+<meta property="og:title" content="GabCore : bot Discord de modération"><meta property="og:description" content="GabCore, bot Discord de modération : logs complets, alertes de doubles comptes et de raids, tickets, rôles, annonces Twitch, YouTube et TikTok. Le bot montre, le staff décide.">
+<meta name="theme-color" content="#7a2fd6">
+<link rel="canonical" href="https://gabcore.ca/"><link rel="alternate" hreflang="fr" href="https://gabcore.ca/"><link rel="alternate" hreflang="en" href="https://gabcore.ca/en/">
+<script src="langue.js"></script>
+<link rel="stylesheet" href="presentation.css"></head><body>
+<header class="large haut"><a class="marque" href="./"><span aria-hidden="true">GC</span>GabCore</a>
+<nav class="langues" aria-label="Langue"><a href="./?langue=fr" lang="fr" hreflang="fr" title="Français" aria-current="true">FR</a><a href="en/?langue=en" lang="en" hreflang="en" title="English">EN</a></nav></header>
 <main>
-<p class="nav"><a href="./">GabCore</a> · <a href="./conditions/">Conditions d'utilisation</a> · <a href="./confidentialite/">Confidentialité</a></p>
-
-<p class="etat">En test · gratuit · sur invitation</p>
-<h1>GabCore : le bot montre, le staff décide.</h1>
-<p class="lead">Un bot Discord de modération en français. Il repère les doubles comptes et les raids, garde des logs complets et s'occupe des tickets, des rôles et des annonces de lives. Il ne sanctionne jamais personne tout seul : il donne au staff ce qu'il faut pour décider vite.</p>
-
-<div class="court"><b>Tout est coupé au départ.</b> Tu choisis les modules que tu veux, le bot te guide en message privé pour les régler en quelques minutes, et tu peux tout couper ou rallumer à tout moment avec <code>/module</code>.</div>
-
-<h2>Ce qu'il fait</h2>
+<section class="large accueil">
+<div><h1>Le bot montre, le staff décide.</h1>
+<p class="lead">GabCore est un bot de modération pour Discord. Il repère les doubles comptes et les raids, garde des logs complets, et s’occupe des tickets, des rôles et des annonces de lives.</p>
+<p class="actions"><a class="bouton" href="https://discord.com/oauth2/authorize?client_id=1571218371645804615&amp;scope=bot+applications.commands&amp;permissions=1100536212726">Ajouter à mon serveur</a><a href="#modules">Voir ce qu’il fait</a></p>
+<p class="note">En test et gratuit. Chaque demande est acceptée à la main.</p></div>
+<figure class="alerte"><div class="message"><div class="auteur"><i aria-hidden="true">GC</i>GabCore <small>APP</small></div>
+<div class="embed"><p>Nouveau membre : <b>Maëlle</b></p><p class="niveau">🔴 <b>Alt probable</b></p><ul><li>Compte créé il y a 2 jours</li><li>Même avatar qu’un compte banni</li><li>Pseudo proche d’un membre banni</li></ul></div>
+<div class="boutons"><span class="r">🔨 Bannir</span><span>👢 Expulser</span><span>🔇 Timeout</span><span>Ignorer</span></div></div>
+<figcaption>Exemple d’alerte. Rien ne se passe tant que le staff n’a pas cliqué.</figcaption></figure>
+</section>
+<section class="large bande" id="modules"><h2>Ce qu’il fait</h2><p>Chaque fonction est un module que tu allumes ou coupes quand tu veux.</p>
 <div class="packs">
-<div class="pack"><h3>🛡️ Modération</h3><p>Pour le staff</p>
+<div><h3>Modération</h3><p>Pour le staff</p>
 <ul>
-<li>Alertes de doubles comptes (🟢 🟡 🔴, avec les raisons en clair)</li>
-<li>Détection des raids et des vagues d'arrivées</li>
+<li>Alertes de doubles comptes, avec les raisons en clair</li>
+<li>Détection des raids et des vagues d’arrivées</li>
 <li><code>/scan</code> : comptes liés, comptes récents, sans rôle</li>
 <li>Automod : mots, liens, invitations, spam</li>
-<li>Fiche <code>/info</code> : historique, notes, avertissements, activité</li>
-<li><code>/clear</code> avec log</li>
+<li><code>/info</code> : historique, notes, avertissements, activité</li>
 </ul></div>
-<div class="pack"><h3>🎉 Communauté</h3><p>Pour les membres</p>
+<div><h3>Communauté</h3><p>Pour les membres</p>
 <ul>
 <li>Tickets avec transcript</li>
-<li>Rôles en libre-service (boutons)</li>
+<li>Rôles en libre-service</li>
 <li>Anniversaires</li>
 <li>Salons vocaux temporaires</li>
-<li>Messages embed (règlement…)</li>
-<li>Commandes perso comme <code>!regles</code></li>
+<li>Énigmes secrètes qui donnent un rôle</li>
 </ul></div>
-<div class="pack"><h3>📺 Streamer</h3><p>Pour les créateurs</p>
+<div><h3>Créateurs</h3><p>Pour les streamers</p>
 <ul>
 <li>Annonce des lives Twitch</li>
 <li>Nouvelles vidéos et shorts YouTube</li>
 <li>Nouvelles vidéos TikTok</li>
-<li>Twitch Security : alerte sur les nouveaux follows de comptes tout juste créés</li>
+<li>Alerte quand un compte Twitch tout juste créé suit la chaîne</li>
 </ul></div>
 </div>
-<p>Et toujours, pour tout le serveur : <b>des logs complets</b> (messages supprimés ou modifiés avec leurs images, arrivées et départs, vocal, journal d'audit traduit en français) et des <b>alertes de sécurité</b> quand quelqu'un touche aux rôles, aux salons ou aux bans.</p>
-
-<h2>Ses principes</h2>
-<ul>
-<li><b>Aucune sanction automatique.</b> Les alertes viennent avec des boutons (bannir, expulser, timeout, ignorer) ; c'est un humain du staff qui clique.</li>
-<li><b>Tu choisis ce qui tourne.</b> Rien n'est allumé sans toi, et un module coupé ne fait rien.</li>
-<li><b>Le moins de données possible.</b> Le texte des messages est gardé 7 jours, les images 24 heures, et rien n'est vendu ni partagé : voir la <a href="confidentialite/">page de confidentialité</a>.</li>
-<li><b>En français</b>, réponses privées pour les commandes du staff, et une aide <code>/help</code> qui montre l'état réel de tes réglages.</li>
-</ul>
-
-<h2>L'essayer sur ton serveur</h2>
-<p>GabCore est en test avec quelques serveurs francophones. Pendant le test, il est gratuit.</p>
-<p><a class="ajout" href="https://discord.com/oauth2/authorize?client_id=1571218371645804615&amp;scope=bot+applications.commands&amp;permissions=1100536212726">➕ Ajouter GabCore à ton serveur</a></p>
-<ol>
-<li><b>Ajoute le bot</b> avec le bouton ci-dessus. Il repart tout de suite, sans rien garder : il est en test privé. Tu reçois un message privé qui le confirme, et ta demande arrive chez Gab.</li>
-<li><b>Gab accepte ta demande</b> : tu reçois en message privé le lien pour réinviter le bot.</li>
-<li><b>Réinvite le bot</b> : tu reçois la mise en route en 4 étapes (permissions du bot, choix des modules, rôles du staff, salons des logs). Tous les modules commencent coupés.</li>
-<li><b>Règle le reste</b> quand tu veux avec <code>/config</code>.</li>
+<p class="partout"><b>Sur tout le serveur :</b> des logs complets (messages supprimés ou modifiés avec leurs images, arrivées, départs, vocal) et une alerte quand quelqu’un touche aux rôles, aux salons ou aux bans.</p></section>
+<section class="large bande"><h2>Ses principes</h2>
+<div class="principes">
+<div><h3>Aucune sanction automatique</h3><p>Les alertes viennent avec des boutons. C’est toujours un humain du staff qui clique.</p></div>
+<div><h3>Tout est coupé au départ</h3><p>Tu choisis les modules que tu veux, et un module coupé ne fait rien.</p></div>
+<div><h3>Le moins de données possible</h3><p>Le texte des messages est gardé 7 jours, les images 24 heures. Rien n’est vendu : voir la <a href="confidentialite/">page de confidentialité</a>.</p></div>
+<div><h3>Des réponses privées</h3><p>Les commandes du staff répondent en privé, et <code>/help</code> montre l’état réel de tes réglages.</p></div>
+</div></section>
+<section class="large bande"><h2>L’essayer sur ton serveur</h2><p>GabCore est en test avec quelques serveurs. Chaque demande est acceptée à la main.</p>
+<ol class="etapes">
+<li><h3>Ajoute le bot</h3><p>Il repart tout de suite, sans rien garder : c’est normal. Ta demande arrive chez Gab.</p></li>
+<li><h3>Gab accepte ta demande</h3><p>Tu reçois en message privé le lien pour réinviter le bot.</p></li>
+<li><h3>Réinvite le bot</h3><p>Il te guide en 4 étapes : permissions, modules, rôles du staff, salons des logs.</p></li>
+<li><h3>Règle le reste</h3><p>Quand tu veux, avec <code>/config</code>. Un problème ou une envie : <code>/bug</code> et <code>/idee</code>.</p></li>
 </ol>
-<p>Une question avant ? Écris à Gab sur Discord : pseudo <b>ItsGab</b>.</p>
-
-<h2>Ce qu'on demande aux serveurs testeurs</h2>
-<ul>
-<li>Signaler les problèmes avec <code>/bug</code> (une capture aide beaucoup) et les envies avec <code>/idee</code>.</li>
-<li>Prévenir tes membres : un lien vers la <a href="confidentialite/">page de confidentialité</a> dans ton règlement suffit.</li>
-<li>Accepter que le bot change souvent pendant le test, et qu'il puisse être indisponible quelques minutes lors d'une mise à jour.</li>
-</ul>
-
-<p class="pied">GabCore est un projet personnel de Gab (ItsGab sur Discord). <a href="conditions/">Conditions d'utilisation</a> · <a href="confidentialite/">Confidentialité</a></p>
+<p class="note">Pense à prévenir tes membres : un lien vers la <a href="confidentialite/">page de confidentialité</a> dans ton règlement suffit.</p>
+<p class="actions"><a class="bouton" href="https://discord.com/oauth2/authorize?client_id=1571218371645804615&amp;scope=bot+applications.commands&amp;permissions=1100536212726">Ajouter à mon serveur</a><span>Une question ? Écris à <b>ItsGab</b> sur Discord.</span></p></section>
 </main>
+<footer class="large pied">GabCore est un projet personnel de Gab. <a href="conditions/">Conditions d’utilisation</a> · <a href="confidentialite/">Confidentialité</a></footer>
 </body></html>
